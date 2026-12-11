@@ -86,7 +86,7 @@
               "if (result != null && result.get(\"data\").get(\"translations\") != null) {",
               "  ArrayNode translations = result.get(\"data\").get(\"translations\") as ArrayNode;",
               "  if (translations != null && translations.elements() != null) {",
-              "    in.translatedText = translations.get(0).get(\"translatedText\").asText();",
+              "    in.translatedText = translations.get(0).get(\"translatedText\").asString();",
               "  }",
               "}"
             ]
@@ -132,20 +132,27 @@
             "out.targetLanguage" : "param.targetLanguage"
           },
           "code" : [
+            "import java.util.ArrayList;",
+            "import google.translate.Language;",
             "if (param.targetLanguage.isBlank()){",
             "  param.targetLanguage = \"de\";",
             "  ivy.log.info(\"parameter 'targetLanguage' undefined, assuming 'DE'\");",
             "}",
             "",
-            "out.targetLanguage = param.targetLanguage;"
+            "out.targetLanguage = param.targetLanguage;",
+            "String apiKey = ivy.var.get(\"googleTranslateConnector.apiKey\");",
+            "out.apiKeyMissing = apiKey == null || apiKey.isBlank();",
+            "out.languages = new ArrayList<Language>();"
           ]
         },
         "result" : {
           "params" : [
-            { "name" : "languages", "type" : "java.util.List<google.translate.Language>", "desc" : "" }
+            { "name" : "languages", "type" : "java.util.List<google.translate.Language>", "desc" : "" },
+            { "name" : "apiKeyMissing", "type" : "Boolean", "desc" : "" }
           ],
           "map" : {
-            "result.languages" : "in.languages"
+            "result.languages" : "in.languages",
+            "result.apiKeyMissing" : "in.apiKeyMissing"
           }
         }
       },
@@ -157,7 +164,28 @@
         "icon" : "res:/webContent/logo/google-translate-logo.png"
       },
       "connect" : [
-        { "id" : "f9", "to" : "f6" }
+        { "id" : "f9", "to" : "f19" }
+      ]
+    }, {
+      "id" : "f19",
+      "type" : "Alternative",
+      "name" : "API key configured?",
+      "config" : {
+        "conditions" : {
+          "f20" : "!in.apiKeyMissing",
+          "f21" : "in.apiKeyMissing"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 336, "y" : 296 }
+      },
+      "connect" : [
+        { "id" : "f20", "to" : "f6", "label" : {
+            "name" : "Configured"
+          } },
+        { "id" : "f21", "to" : "f7", "label" : {
+            "name" : "Missing"
+          } }
       ]
     }, {
       "id" : "f6",
@@ -188,8 +216,8 @@
               "    while(iterator.hasNext()) {",
               "      JsonNode node = iterator.next() as JsonNode;",
               "      Language language = new Language();",
-              "      language.code = node.get(\"language\").asText();",
-              "      language.name = node.get(\"name\").asText();",
+              "      language.code = node.get(\"language\").asString();",
+              "      language.name = node.get(\"name\").asString();",
               "       in.languages.add(language);",
               "    }",
               "  }",
@@ -199,7 +227,7 @@
         }
       },
       "visual" : {
-        "at" : { "x" : 336, "y" : 296 },
+        "at" : { "x" : 464, "y" : 296 },
         "icon" : "res:/webContent/logo/google-translate-logo.png"
       },
       "boundaries" : [ {
@@ -214,10 +242,10 @@
             }
           },
           "visual" : {
-            "at" : { "x" : 368, "y" : 330 }
+            "at" : { "x" : 496, "y" : 330 }
           },
           "connect" : [
-            { "id" : "f16", "to" : "f7", "via" : [ { "x" : 464, "y" : 328 } ] }
+            { "id" : "f16", "to" : "f7", "via" : [ { "x" : 592, "y" : 328 } ] }
           ]
         } ],
       "connect" : [
@@ -227,7 +255,7 @@
       "id" : "f7",
       "type" : "CallSubEnd",
       "visual" : {
-        "at" : { "x" : 464, "y" : 296 },
+        "at" : { "x" : 592, "y" : 296 },
         "icon" : "res:/webContent/logo/google-translate-logo.png"
       }
     }, {
@@ -239,7 +267,8 @@
       ],
       "config" : {
         "conditions" : {
-          "f2" : "!in.sourceLanguage.equalsIgnoreCase(in.targetLanguage)"
+          "f2" : "!in.sourceLanguage.equalsIgnoreCase(in.targetLanguage)",
+          "f14" : ""
         }
       },
       "visual" : {
@@ -247,8 +276,12 @@
         "labelOffset" : { "x" : 14, "y" : 34 }
       },
       "connect" : [
-        { "id" : "f2", "to" : "f5" },
-        { "id" : "f14", "to" : "f13", "via" : [ { "x" : 304, "y" : 216 } ] }
+        { "id" : "f2", "to" : "f5", "label" : {
+            "name" : "Different languages"
+          } },
+        { "id" : "f14", "to" : "f13", "via" : [ { "x" : 304, "y" : 216 } ], "label" : {
+            "name" : "Same language"
+          } }
       ]
     }, {
       "id" : "f13",

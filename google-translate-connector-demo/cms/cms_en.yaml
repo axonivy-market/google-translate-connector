@@ -1,0 +1,17 @@
+Dialogs:
+  com:
+    axonivy:
+      connector:
+        googletranslate:
+          demo:
+            translate:
+              BrowserTitle: Google Translate
+              Heading: Translate text
+              SourceLanguage: Source language
+              TargetLanguage: Target language
+              SelectLanguage: Select a language
+              NoAvailableLanguages: No languages available
+              InputLabel: Text to translate
+              OutputLabel: Translation
+              TranslateButton: Translate
+              ApiKeyMissingWarning: 'Google Translate API key is not configured. Configure the googleTranslateConnector.apiKey application variable to load languages and enable translation.'

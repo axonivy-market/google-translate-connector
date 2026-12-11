@@ -1,0 +1,90 @@
+.translate-page {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.translate-heading {
+  margin-bottom: 1.5rem;
+}
+
+.translate-heading h1 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.translate-api-key-warning {
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #f0c36d;
+  border-radius: 0.5rem;
+  background: #fff8e6;
+  color: #6b4d00;
+}
+
+.translate-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.translate-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+}
+
+.translate-language-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.translate-language-select.ui-selectonemenu {
+  width: 100%;
+}
+
+.translate-field-label {
+  display: block;
+  margin: 1.25rem 0 0.5rem;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.translate-textarea.ui-inputtextarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20rem;
+  resize: vertical;
+}
+
+.translate-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 48rem) {
+  .translate-page {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .translate-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .translate-textarea.ui-inputtextarea {
+    min-height: 14rem;
+  }
+
+  .translate-actions .ui-button {
+    width: 100%;
+  }
+}

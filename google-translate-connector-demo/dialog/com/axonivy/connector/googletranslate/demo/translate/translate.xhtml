@@ -4,57 +4,67 @@
   xmlns:pe="primefaces.extensions">
 <h:body>
   <ui:composition template="/layouts/frame-10.xhtml">
-    <ui:define name="title">Google translation demo</ui:define>
-		<ui:define name="content">
+    <ui:define name="title">#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/BrowserTitle')}</ui:define>
+    <ui:define name="content">
+      <h:outputStylesheet library="css" name="translate-dialog.css" target="head" />
+      <div class="translate-page">
+        <div class="translate-heading">
+          <h1>#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/Heading')}</h1>
+        </div>
+        <h:form id="form">
+          <p:outputPanel id="api-key-warning" layout="block" rendered="#{data.apiKeyMissing}"
+            styleClass="translate-api-key-warning">
+            <h:outputText
+              value="#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/ApiKeyMissingWarning')}" />
+          </p:outputPanel>
+          <div class="translate-workspace">
+            
+            <div class="translate-panel">
+              <p:outputLabel for="source-language"
+                value="#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/SourceLanguage')}"
+                styleClass="translate-language-label" />
+              <p:selectOneMenu id="source-language" value="#{data.sourceLanguage}" disabled="#{data.languages.size() == 0}"
+                converter="ivy.ListItem" styleClass="translate-language-select">
+                <f:selectItems value="#{data.languages}" var="language"
+                  itemValue="#{language}" itemLabel="#{language.name}" />
+                <f:selectItem id="language-option" itemLabel="Select one"/>
+                <p:ajax event="change" />
+              </p:selectOneMenu>
+              <p:outputLabel for="input-text"
+                value="#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/InputLabel')}"
+                styleClass="translate-field-label" />
+              <p:inputTextarea id="input-text" value="#{data.inputText}" rows="16"
+                autoResize="false" styleClass="translate-textarea" />
+            </div>
 
-			<h:form id="form">
-				<h1>Translate your Text</h1>
-				<div style="display: flex; align-items: flex-end;">
-					<div style="display: flex; flex-direction: column;">
-						<div>
-							<p:selectOneMenu id="sourceLanguage" value="#{data.sourceLanguage}"
-									converter="ivy.ListItem" >
-									<f:selectItems value="#{data.languages}" var="language"
-										itemValue="#{language}" 
-										itemLabel="#{language.name}" />
-									<p:ajax update="sourceLangVariant" event="change"/>
-							</p:selectOneMenu>
-							<p:outputLabel 
-								id="sourceLangVariant"
-								value="#{data.sourceLanguage.name}" /> 
-							<br/>
-							<p:outputLabel for="inputText" value="inputText" />
-						</div>
-						<p:inputTextarea id="inputText" value="#{data.inputText}"
-							style="width: 45vw; height: 50vh; resize: none;"
-							autoResize="false" />
-					</div>
-					<div style="display: flex; flex-direction: column;">
-						<div>
-							<p:selectOneMenu id="targetLanguage" value="#{data.targetLanguage}"
-								converter="ivy.ListItem" >
-								<f:selectItems value="#{data.languages}" var="language"
-									itemValue="#{language}" 
-									itemLabel="#{language.name}" />
-								<p:ajax update="targetLangVariant" event="change"/>
-							</p:selectOneMenu>
-							<p:outputLabel 
-								id="targetLangVariant"
-								value="#{data.targetLanguage.name}" /> 
-							<br/>
-							<p:outputLabel for="outputText" value="outputText" />
-						</div>
-						<p:inputTextarea style="width: 45vw; height: 50vh; resize: none;"
-							id="outputText" value="#{data.outputText}" autoResize="false" />
-					</div>
-				</div>
-				<div class="command-btns" style="justify-content: left;">
-					<p:commandButton id="translate" actionListener="#{logic.translate}"
-						value="translate" update="form" icon="si si-chat-translate" />
-				</div>
-			</h:form>
-		</ui:define>
+            <div class="translate-panel">
+              <p:outputLabel for="target-language"
+                value="#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/TargetLanguage')}"
+                styleClass="translate-language-label" />
+              <p:selectOneMenu id="target-language" value="#{data.targetLanguage}" disabled="#{data.languages.size() == 0}"
+                converter="ivy.ListItem" styleClass="translate-language-select">
+                <f:selectItems value="#{data.languages}" var="language"
+                  itemValue="#{language}" itemLabel="#{language.name}" />
+                <f:selectItem id="target-language-option" itemLabel="Select one"/>
+                <p:ajax event="change" />
+              </p:selectOneMenu>
+              <p:outputLabel for="output-text"
+                value="#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/OutputLabel')}"
+                styleClass="translate-field-label" />
+              <p:inputTextarea id="output-text" value="#{data.outputText}" rows="16"
+                autoResize="false" styleClass="translate-textarea" />
+            </div>
+          </div>
+
+          <div class="translate-actions">
+            <p:commandButton id="translate" actionListener="#{logic.translate}"
+              value="#{ivy.cms.co('/Dialogs/com/axonivy/connector/googletranslate/demo/translate/TranslateButton')}"
+              update="form" icon="si si-chat-translate"
+              styleClass="ui-button-primary" disabled="#{data.apiKeyMissing}" />
+          </div>
+        </h:form>
+      </div>
+    </ui:define>
   </ui:composition>
 </h:body>
-
 </html>

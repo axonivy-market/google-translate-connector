@@ -19,6 +19,10 @@
     "type" : "java.util.List<google.translate.Language>",
     "modifiers" : [ ]
   }, {
+    "name" : "apiKeyMissing",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
     "name" : "error",
     "type" : "ch.ivyteam.ivy.bpm.error.BpmError",
     "modifiers" : [ ]

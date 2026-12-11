@@ -113,7 +113,8 @@
         "output" : {
           "map" : {
             "out" : "in",
-            "out.languages" : "result.languages"
+            "out.languages" : "result.languages",
+            "out.apiKeyMissing" : "result.apiKeyMissing"
           }
         }
       },
