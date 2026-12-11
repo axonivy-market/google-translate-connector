@@ -1,0 +1,30 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Data",
+  "namespace" : "google.translate",
+  "fields" : [ {
+    "name" : "text",
+    "modifiers" : [ ]
+  }, {
+    "name" : "targetLanguage",
+    "modifiers" : [ ]
+  }, {
+    "name" : "sourceLanguage",
+    "modifiers" : [ ]
+  }, {
+    "name" : "translatedText",
+    "modifiers" : [ ]
+  }, {
+    "name" : "languages",
+    "type" : "java.util.List<google.translate.Language>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "apiKeyMissing",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
+    "name" : "error",
+    "type" : "ch.ivyteam.ivy.bpm.error.BpmError",
+    "modifiers" : [ ]
+  } ]
+}

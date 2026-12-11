@@ -1,31 +1,29 @@
 # google-translate-connector
 
-Say goodbye to language barriers in process automation. Our connector to the Google Translate translation service enables you to a quick integration by providing a demo implementation.
+Connect Google Cloud Translation API to Axon Ivy workflows. The connector provides a process for translating text and a demo UI.
 
-This connector
+This connector:
 
-- is based on the Google REST API specification.
-- translates text and HTML files.
-
+- Calls Google Cloud Translation API v2 through its REST API.
+- Translates text passed to the connector process.
 
 ## Demo
 
-Translates text entered by the user via a simple API:
+The demo lets users enter text, select source and target languages, and translate it:
 
-![googletranslateUIinaxonivy](images/googletranslatedemo.png)
+![googletranslateUIinaxonivy](images/googletranslationdemo.png)
 
 ## Setup
 
-- Please access "Google Developers Console" page at http://code.google.com/apis/console.
-- Use your Google Account to order an API key
-- Copy the API-Key of your account into
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Select or create a Google Cloud project, enable the Cloud Translation API, and enable billing for the project.
+3. Create an API key for the project.
+4. Configure the application variable `googleTranslateConnector.apiKey` in `config/variables.yaml`, under `Variables.googleTranslateConnector.apiKey`.
 
-`config/variables.yaml` under
-`variables.googleTranslateConnector.apiKey`
+Keep the API key in secure, environment-specific configuration. Do not commit a real key to source control.
+
+The variable configuration is:
 
 ```
 @variables.yaml@
 ```
-
-> [!NOTE]
-> The variable path `google-translate-connector` is renamed to `googleTranslateConnector` from 13.

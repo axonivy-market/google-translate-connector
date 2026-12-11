@@ -1,0 +1,12 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "Language",
+  "namespace" : "google.translate",
+  "fields" : [ {
+    "name" : "code",
+    "modifiers" : [ ]
+  }, {
+    "name" : "name",
+    "modifiers" : [ ]
+  } ]
+}
