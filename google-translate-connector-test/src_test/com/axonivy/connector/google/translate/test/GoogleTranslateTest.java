@@ -50,6 +50,7 @@ public class GoogleTranslateTest {
 
   private Runnable runMockEnv(AppFixture fixture) {
     return () -> {
+      fixture.var("googleTranslateConnector.apiKey", "mock-api-key");
       fixture.config("RestClients.googleTranslate.Url", GoogleTranslateServiceMock.URI);
       fixture.config("RestClients.googleTranslate.Features", List.of(CsrfHeaderFeature.class.getName()));
     };
