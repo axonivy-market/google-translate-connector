@@ -1,31 +1,34 @@
-# google-translate-connector
+# google-Übersetzen-Anschluss
 
-Verbinde die Google Cloud Translation API mit Axon-Ivy-Workflows. Der Konnektor stellt einen Prozess zur Übersetzung von Text sowie eine Demo-Oberfläche bereit.
+Connect Google Cloud Translation API to Axon Ivy workflows. The connector
+provides a process for translating text and a demo UI.
 
-Dieser Konnektor:
+This connector:
 
-- Ruft Google Cloud Translation API v2 über die REST-API auf.
-- Übersetzt Text, der an den Konnektor-Prozess übergeben wird.
+- Calls Google Cloud Translation API v2 through its REST API.
+- Translates text passed to the connector process.
 
 ## Demo
 
-In der Demo können Benutzer Text eingeben, Quell- und Zielsprache auswählen und den Text übersetzen lassen:
+The demo lets users enter text, select source and target languages, and
+translate it:
 
 ![googletranslateUIinaxonivy](images/googletranslationdemo.png)
 
-## Einrichtung
+## Setup
 
-1. Öffne die [Google Cloud Console](https://console.cloud.google.com/).
-2. Wähle ein Google-Cloud-Projekt aus oder erstelle eines. Aktiviere darin die Cloud Translation API und die Abrechnung.
-3. Erstelle einen API-Schlüssel für das Projekt.
-4. Hinterlege die Anwendungsvariable `googleTranslateConnector.apiKey` in `config/variables.yaml` unter `Variables.googleTranslateConnector.apiKey`.
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Select or create a Google Cloud project, enable the Cloud Translation API,
+   and enable billing for the project.
+3. Create an API key for the project.
+4. Configure the application variable `googleTranslateConnector.apiKey` in
+   `config/variables.yaml`, under `Variables.googleTranslateConnector.apiKey`.
 
-Speichere den API-Schlüssel in einer sicheren, umgebungsspezifischen Konfiguration. Committe keinen echten Schlüssel in die Versionsverwaltung.
+Keep the API key in secure, environment-specific configuration. Do not commit a
+real key to source control.
 
-Die Variablenkonfiguration lautet:
+The variable configuration is:
 
 ```
 @variables.yaml@
 ```
-
-> Seit Version 13 lautet der Variablenpfad `googleTranslateConnector` (zuvor `google-translate-connector`).
